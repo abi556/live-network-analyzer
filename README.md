@@ -4,15 +4,15 @@ Real-time network monitoring and visualization dashboard built with Streamlit.
 
 ## Features
 
-- 🌐 Interactive network visualization with Plotly
-- 📊 Real-time metrics (Density, Centrality, Clustering, Modularity)
-- 🔍 Filter by Community
-- 📈 Filter by Centrality (Top K nodes)
-- ⚡ Auto-refresh capability
-- 📉 Network evolution tracking over time
-- 🎨 Multiple layout algorithms (Spring, Circular, Kamada-Kawai)
-- 📝 Update history tracking
-- 🌓 Theme support: Choose System, Light, or Dark theme (Settings menu)
+- Interactive network visualization with Plotly
+- Real-time metrics (Density, Centrality, Clustering, Modularity)
+- Filter by Community
+- Filter by Centrality (Top K nodes)
+- Auto-refresh capability
+- Network evolution tracking over time
+- Multiple layout algorithms (Spring, Circular, Kamada-Kawai)
+- Update history tracking
+- Theme support: Choose System, Light, or Dark theme (Settings menu)
 
 ## Installation
 
@@ -83,8 +83,8 @@ Edit `config.py` to customize:
 
 1. **Start the dashboard:** Run `python -m streamlit run app.py`
 2. **View the network:** The main visualization shows the current network state
-3. **Refresh manually:** Click "🔄 Refresh Now" to simulate network updates
-4. **Auto-refresh:** Enable "🔄 Auto-refresh" checkbox and set interval
+3. **Refresh manually:** Click "Refresh Now" to simulate network updates
+4. **Auto-refresh:** Enable "Auto-refresh" checkbox and set interval
 
 ### Changing Theme
 
@@ -213,7 +213,7 @@ The code is structured to easily integrate Twitter/X API:
 
 ### Network visualization is empty
 - Check if network has nodes: Look at "Nodes" metric
-- Try clicking "🔄 Reset Network"
+- Try clicking "Reset Network"
 - Check console for errors
 
 ### Metrics not calculating

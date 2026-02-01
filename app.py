@@ -15,13 +15,14 @@ import config
 # Page configuration
 st.set_page_config(
     page_title="Network Monitoring Dashboard",
-    page_icon="🌐",
+    page_icon="🔷",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS
+# Custom CSS with Font Awesome
 st.markdown("""
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
     .main-header {
         font-size: 3rem;
@@ -34,6 +35,10 @@ st.markdown("""
         padding: 1rem;
         border-radius: 0.5rem;
         border-left: 4px solid #1f77b4;
+    }
+    .icon {
+        margin-right: 8px;
+        color: #1f77b4;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -53,19 +58,19 @@ if 'metrics_history' not in st.session_state:
     st.session_state.metrics_history = []
 
 # Title
-st.markdown('<h1 class="main-header">🌐 Real-Time Network Monitoring Dashboard</h1>', 
+st.markdown('<h1 class="main-header"><i class="fas fa-project-diagram"></i> Real-Time Network Monitoring Dashboard</h1>', 
             unsafe_allow_html=True)
 st.markdown("---")
 
 # Sidebar
-st.sidebar.title("⚙️ Dashboard Controls")
+st.sidebar.markdown('<h2><i class="fas fa-cog"></i> Dashboard Controls</h2>', unsafe_allow_html=True)
 
 # Auto-refresh toggle
-auto_refresh = st.sidebar.checkbox("🔄 Auto-refresh", value=False)
+auto_refresh = st.sidebar.checkbox("Auto-refresh", value=False)
 refresh_interval = st.sidebar.slider("Refresh interval (seconds)", 1, 60, 5)
 
 # Manual refresh button
-if st.sidebar.button("🔄 Refresh Now", use_container_width=True):
+if st.sidebar.button("Refresh Now", use_container_width=True):
     updates = st.session_state.network_builder.update_network()
     st.session_state.last_update = datetime.now()
     if updates:
@@ -75,14 +80,14 @@ if st.sidebar.button("🔄 Refresh Now", use_container_width=True):
 st.sidebar.markdown("---")
 
 # Network settings
-st.sidebar.subheader("📊 Network Settings")
+st.sidebar.markdown('<h3><i class="fas fa-network-wired"></i> Network Settings</h3>', unsafe_allow_html=True)
 network_type = st.sidebar.selectbox(
     "Network Type",
     ["barabasi_albert", "erdos_renyi", "watts_strogatz"],
     index=0
 )
 
-if st.sidebar.button("🔄 Reset Network", use_container_width=True):
+if st.sidebar.button("Reset Network", use_container_width=True):
     st.session_state.network_builder = NetworkBuilder()
     st.session_state.network_builder.initialize_network()
     st.session_state.update_history_data = []
@@ -92,7 +97,7 @@ if st.sidebar.button("🔄 Reset Network", use_container_width=True):
 st.sidebar.markdown("---")
 
 # Visualization settings
-st.sidebar.subheader("🎨 Visualization Settings")
+st.sidebar.markdown('<h3><i class="fas fa-palette"></i> Visualization Settings</h3>', unsafe_allow_html=True)
 layout_type = st.sidebar.selectbox(
     "Layout Algorithm",
     ["spring", "circular", "kamada_kawai"],
@@ -127,7 +132,7 @@ if len(st.session_state.metrics_history) > 100:
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    st.header("📊 Network Visualization")
+    st.markdown('<h2><i class="fas fa-sitemap"></i> Network Visualization</h2>', unsafe_allow_html=True)
     
     # Detect communities
     community_dict = metrics_calc.detect_communities()
@@ -157,7 +162,7 @@ with col1:
         st.metric("Communities", len(set(community_dict.values())) if community_dict else 0)
 
 with col2:
-    st.header("📈 Live Metrics")
+    st.markdown('<h2><i class="fas fa-chart-line"></i> Live Metrics</h2>', unsafe_allow_html=True)
     
     # Key metrics
     st.metric("Density", f"{all_metrics['density']:.4f}")
@@ -171,11 +176,11 @@ with col2:
     
     # Connectivity status
     if all_metrics['is_connected']:
-        st.success("✅ Network is Connected")
+        st.markdown('<div style="color: green;"><i class="fas fa-check-circle"></i> Network is Connected</div>', unsafe_allow_html=True)
         if all_metrics['diameter']:
             st.metric("Diameter", all_metrics['diameter'])
     else:
-        st.warning(f"⚠️ {all_metrics['num_components']} Components")
+        st.markdown(f'<div style="color: orange;"><i class="fas fa-exclamation-triangle"></i> {all_metrics["num_components"]} Components</div>', unsafe_allow_html=True)
     
     st.markdown("---")
     
@@ -191,7 +196,7 @@ with col2:
 
 # Filter section
 st.markdown("---")
-st.header("🔍 Filter Network")
+st.markdown('<h2><i class="fas fa-filter"></i> Filter Network</h2>', unsafe_allow_html=True)
 
 col3, col4 = st.columns(2)
 
@@ -241,7 +246,7 @@ with col4:
 
 # Centrality comparison
 st.markdown("---")
-st.header("📊 Centrality Analysis")
+st.markdown('<h2><i class="fas fa-chart-bar"></i> Centrality Analysis</h2>', unsafe_allow_html=True)
 
 if centrality_metrics and centrality_metrics.get('degree'):
     # Create comparison chart
@@ -260,7 +265,7 @@ if centrality_metrics and centrality_metrics.get('degree'):
 
 # Network evolution over time
 st.markdown("---")
-st.header("📈 Network Evolution")
+st.markdown('<h2><i class="fas fa-chart-area"></i> Network Evolution</h2>', unsafe_allow_html=True)
 
 if len(st.session_state.metrics_history) > 1:
     history_df = pd.DataFrame(st.session_state.metrics_history)
@@ -300,7 +305,7 @@ else:
 
 # Update history
 st.markdown("---")
-st.header("📝 Recent Updates")
+st.markdown('<h2><i class="fas fa-history"></i> Recent Updates</h2>', unsafe_allow_html=True)
 
 if st.session_state.update_history_data:
     recent_updates = st.session_state.update_history_data[-20:]  # Last 20 updates
@@ -311,7 +316,7 @@ else:
 
 # Footer
 st.markdown("---")
-st.caption("🌐 Network Monitoring Dashboard | Real-time Network Analysis")
+st.markdown('<p style="text-align: center; color: #666;"><i class="fas fa-project-diagram"></i> Network Monitoring Dashboard | Real-time Network Analysis</p>', unsafe_allow_html=True)
 
 # Auto-refresh logic
 if auto_refresh:
